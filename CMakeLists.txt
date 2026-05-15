@@ -107,6 +107,13 @@ elseif(CMAKE_CXX_COMPILER_ID MATCHES "MSVC")
     PUBLIC
       /W4 /permissive-
   )
+
+  target_compile_definitions(spim-cpu
+    PRIVATE
+      _CRT_SECURE_CPP_OVERLOAD_STANDARD_NAMES
+      _CRT_SECURE_NO_WARNINGS
+      _CRT_NONSTDC_NO_WARNINGS
+  )
 endif()
 
 # CTest
