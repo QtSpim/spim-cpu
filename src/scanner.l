@@ -42,6 +42,8 @@
 #include <spim-cpu/scanner.h>
 #include <spim-cpu/parser-yacc.h>
 
+#include <limits.h>
+
 #ifdef _WIN32
 #include <io.h>
 #else
@@ -121,7 +123,10 @@ static char scan_escape (char **str);
 			     current_line_no = line_no;
 			     current_line = yytext;
 			   }
-			 yylval.i = atoi (yytext);
+			 long long v = strtoll (yytext, NULL, 10);
+			 if (v < INT_MIN || v > UINT_MAX)
+			   yyerror ("Integer out of range");
+			 yylval.i = (int) v;
 			 return (Y_INT);
 			}
 
