@@ -270,7 +270,7 @@ static char scan_escape (char **str);
 			}
 
 
-\"(([^""])|(\\\"))*\"	{
+\"([^"\\]|\\.)*\"	{
 			  if (current_line == NULL)
 			    {
 			      current_line_no = line_no;
@@ -454,6 +454,13 @@ copy_str (char *str, int chop)
     if (*str == '\\')
       switch (*(str + 1))
 	{
+	case '\\':
+	  {
+		*n ++ = '\\';
+		str += 2;
+		new_len -= 1;
+		continue;
+	  }
 	case 'n':
 	  {
 	    *n ++ = '\n';
