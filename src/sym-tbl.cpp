@@ -55,7 +55,9 @@ static void resolve_a_label_sub(label *sym, instruction *inst, mem_addr pc);
    At the end of a file, we flush the hash table of all non-global
    labels so they can't be seen in other files.	 */
 
-static label *local_labels = NULL; /* Labels local to current file. */
+/* Labels defined in the current file before any .globl for them. A later .globl
+   can make an entry global, so check global_flag. The name is misleading. */
+static label *local_labels = NULL;
 
 #define HASHBITS 30
 
@@ -334,6 +336,8 @@ void flush_local_labels(int issue_undef_warnings) {
   label *l;
 
   for (l = local_labels; l != NULL; l = l->next_local) {
+    if (l->global_flag) continue;
+
     int hi;
     label *entry, *lab, *p;
 
