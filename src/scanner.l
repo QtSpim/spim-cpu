@@ -482,27 +482,25 @@ copy_str (char *str, int chop)
 	    new_len -= 1;
 	    continue;
 	  }
-	case '0':		/* \nnn */
+	case '0':		/* \n, \nn, \nnn (octal) */
 	case '1':
 	case '2':
 	case '3':
+	case '4':
+	case '5':
+	case '6':
+	case '7':
 	  {
-	    char c2 = *(str + 2), c3 = *(str + 3);
-	    int b = (*(str + 1) - '0') << 3;
+	    int b = 0, n_digits = 0;
+		while (n_digits < 3 && '0' <= str[1 + n_digits] && str[1 + n_digits] <= '7')
+		  b = (b << 3) + (str[1 + n_digits++] - '0');
 
-	    if ('0' <= c2 && c2 <= '7')
-	      b += (c2 - '0') << 3;
-	    else
-	      yyerror ("Bad character in \\ooo construct in string");
-
-	    if ('0' <= c3 && c3 <= '7')
-	      b += c3 - '0';
-	    else
-	      yyerror ("Bad character in \\ooo construct in string");
+		if (b > 0377)
+		  yyerror ("Octal escape out of range in string");
 
 	    *n ++ = (char) b;
-	    str += 4;
-	    new_len -= 3;
+	    str += 1 + n_digits;
+	    new_len -= n_digits;
 	    continue;
 	  }
 	case 'X':
