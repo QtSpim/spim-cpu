@@ -60,7 +60,13 @@ int yylex();
 
 extern int only_id;
 
-typedef intptr_union yylval_t;
+typedef struct {
+  union {
+    int i;
+    void *p;
+  };
+  int length; /* Y_STR only: bytes in string, which may contain NULs */
+} yylval_t;
 #define YYSTYPE yylval_t
 extern YYSTYPE yylval; /* Value of token from YYLEX */
 

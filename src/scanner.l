@@ -74,7 +74,7 @@ static int eof_returned = 0;	/* Return EOF token yet? */
 /* Local functions: */
 
 static int check_keyword (char *id, int allow_pseudo_ops);
-static char *copy_str (char *str, int chop);
+static char *copy_str (char *str, int chop, int *len);
 static char scan_escape (char **str);
 
 
@@ -276,7 +276,7 @@ static char scan_escape (char **str);
 			      current_line_no = line_no;
 			      current_line = yytext;
 			    }
-			  yylval.p = (char*) copy_str (yytext + 1, 1);
+			  yylval.p = (char*) copy_str (yytext + 1, 1, &yylval.length);
 			  return (Y_STR);
 			}
 
@@ -445,7 +445,7 @@ scan_escape (char **str)
    characters removed. */
 
 static char *
-copy_str (char *str, int chop)
+copy_str (char *str, int chop, int *len)
 {
   int new_len = strlen (str) - chop;
   char *new_str = (char *) xmalloc (new_len + 1), *n;
@@ -538,6 +538,7 @@ copy_str (char *str, int chop)
       *n ++ = *str ++;
 
   *n = '\0';
+  *len = (int) (n - new_str);
   return (new_str);
 }
 

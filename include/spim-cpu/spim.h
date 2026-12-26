@@ -51,10 +51,6 @@
 
 typedef int int32;
 typedef unsigned int uint32;
-typedef union {
-  int i;
-  void *p;
-} intptr_union;
 
 #define streq(s1, s2) !strcmp(s1, s2)
 
