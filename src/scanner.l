@@ -145,7 +145,7 @@ static char scan_escape (char **str);
 			}
 
 
-(\+|\-)?[0-9]+[\.\,\'][0-9]+(e)?(\+|\-)?[0-9]* {
+(\+|\-)?[0-9]+\.[0-9]+(e)?(\+|\-)?[0-9]* {
 			  if (current_line == NULL)
 			    {
 			      current_line_no = line_no;
