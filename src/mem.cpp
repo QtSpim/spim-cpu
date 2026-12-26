@@ -260,9 +260,7 @@ void expand_k_data(int addl_bytes) {
   k_data_top += delta;
 
   /* Zero new memory */
-  for (p = k_data_seg_b + old_size / BYTES_PER_WORD;
-       p < k_data_seg_b + new_size / BYTES_PER_WORD;)
-    *p++ = 0;
+  for (p = k_data_seg_b + old_size; p < k_data_seg_b + new_size;) *p++ = 0;
 }
 
 /* Access memory */
