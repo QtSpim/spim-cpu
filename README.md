@@ -42,7 +42,7 @@ is hosted in an
 
 You will need:
 
-- [CMake](https://cmake.org) version 3.10 or higher;
+- [CMake](https://cmake.org) version 3.23 or higher;
 
 - a C++ compiler toolchain (e.g., [GCC](https://gcc.gnu.org),
   [Clang](https://llvm.org),
